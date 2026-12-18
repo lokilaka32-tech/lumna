@@ -95,8 +95,7 @@ function App() {
   useEffect(() => { incomingCallRef.current = incomingCall; }, [incomingCall]);
 
   const isResetPasswordPage =
-    window.location.pathname === "/reset-password";
-
+  window.location.pathname.endsWith("/reset-password");
   useEffect(() => () => {
     try { callChannelRef.current?.unsubscribe(); } catch (_) {}
     peerRef.current?.close();
